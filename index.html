@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kōrero · English → te reo Māori / 日本語</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --bg-soft:#161a21;
+    --card:#1b2029;
+    --card-2:#212836;
+    --line:#2c3442;
+    --line-soft:#242b37;
+    --text:#e8ecf2;
+    --text-dim:#98a3b3;
+    --text-faint:#6b7686;
+    --accent:#3fbfa0;
+    --accent-2:#2a9d85;
+    --accent-soft:rgba(63,191,160,.12);
+    --warn:#e0a458;
+    --radius:16px;
+    --radius-sm:10px;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px -12px rgba(0,0,0,.55);
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  html[data-lang="ja"]{
+    --accent:#8f9bf5;
+    --accent-2:#6c7ae0;
+    --accent-soft:rgba(143,155,245,.13);
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f4f6f9; --bg-soft:#eceff4; --card:#ffffff; --card-2:#f6f8fb;
+      --line:#dde3ec; --line-soft:#e8edf4;
+      --text:#141922; --text-dim:#57616f; --text-faint:#8a95a3;
+      --accent:#12866c; --accent-2:#0d6f58; --accent-soft:rgba(18,134,108,.10);
+      --warn:#a3641b;
+      --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 30px -14px rgba(16,24,40,.28);
+    }
+    html[data-lang="ja"]{ --accent:#4b57c9; --accent-2:#3b46ad; --accent-soft:rgba(75,87,201,.10); }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 64px;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:38px 0 22px}
+  h1{
+    font-family:var(--serif); font-weight:600; font-size:34px; letter-spacing:-.01em;
+    margin:0 0 6px;
+  }
+  h1 .dot{color:var(--accent)}
+  .sub{color:var(--text-dim);font-size:15px;margin:0}
+  .statusbar{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:500;letter-spacing:.01em;
+    padding:4px 10px;border-radius:99px;
+    background:var(--card-2);color:var(--text-dim);border:1px solid var(--line-soft);
+  }
+  .pill .led{width:7px;height:7px;border-radius:99px;background:var(--accent)}
+  .pill.off .led{background:var(--warn)}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; margin-bottom:16px; box-shadow:var(--shadow);
+  }
+  .card h2{
+    font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-faint);
+    margin:0 0 14px;font-weight:600;
+  }
+
+  /* language switch */
+  .langswitch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .langbtn{
+    display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+    padding:14px 16px;border-radius:var(--radius-sm);cursor:pointer;
+    background:var(--card-2);border:1.5px solid var(--line);color:var(--text);
+    font-family:inherit;text-align:left;transition:.15s;
+  }
+  .langbtn:hover{border-color:var(--accent-2)}
+  .langbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .langbtn .n{font-size:17px;font-weight:600}
+  .langbtn .m{font-size:12.5px;color:var(--text-dim)}
+
+  textarea{
+    width:100%;min-height:96px;resize:vertical;
+    background:var(--card-2);color:var(--text);
+    border:1.5px solid var(--line);border-radius:var(--radius-sm);
+    padding:14px 15px;font-family:inherit;font-size:17px;line-height:1.45;
+  }
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .row.between{justify-content:space-between}
+  .mt10{margin-top:10px}.mt14{margin-top:14px}.mt18{margin-top:18px}
+
+  button{font-family:inherit}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:11px 18px;border-radius:var(--radius-sm);border:1.5px solid var(--line);
+    background:var(--card-2);color:var(--text);font-size:14.5px;font-weight:550;cursor:pointer;
+    transition:.14s;
+  }
+  .btn:hover:not(:disabled){border-color:var(--accent-2);color:var(--text)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#07120f;font-weight:650}
+  html[data-lang="ja"] .btn.primary{color:#0a0c1a}
+  @media (prefers-color-scheme: light){
+    .btn.primary{color:#fff}
+    html[data-lang="ja"] .btn.primary{color:#fff}
+  }
+  .btn.primary:hover:not(:disabled){background:var(--accent-2);border-color:var(--accent-2)}
+  .btn.icon{padding:11px 13px}
+  .btn.big{padding:14px 22px;font-size:16px;border-radius:12px}
+
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{
+    font-size:13px;padding:6px 11px;border-radius:99px;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--text-dim);
+  }
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+
+  /* result */
+  #result{display:none}
+  #result.show{display:block}
+  .srcbadge{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase;
+    padding:4px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent);
+  }
+  .srcbadge.machine{background:rgba(224,164,88,.14);color:var(--warn)}
+  .translated{
+    font-family:var(--serif);
+    font-size:clamp(26px,5.2vw,38px);line-height:1.35;letter-spacing:-.005em;
+    margin:14px 0 6px;word-break:break-word;
+  }
+  html[data-lang="ja"] .translated{
+    font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",var(--serif);
+    line-height:1.5;
+  }
+  .translated .w{
+    border-radius:5px;padding:1px 2px;margin:0 -1px;cursor:pointer;transition:background .12s,color .12s;
+  }
+  .translated .w:hover{background:var(--line)}
+  .translated .w.on{background:var(--accent);color:#07120f}
+  @media (prefers-color-scheme: light){ .translated .w.on{color:#fff} }
+  .romaji{font-size:17px;color:var(--text-dim);font-style:italic;margin:0 0 2px;word-break:break-word}
+  .literal{font-size:14px;color:var(--text-faint);margin:8px 0 0}
+
+  .breakdown{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+  .syl{
+    font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer;
+    background:var(--card-2);border:1px solid var(--line-soft);color:var(--text);
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-width:44px;
+  }
+  .syl:hover{border-color:var(--accent)}
+  .syl.on{background:var(--accent);color:#07120f;border-color:var(--accent)}
+  @media (prefers-color-scheme: light){ .syl.on{color:#fff} }
+  .syl small{font-size:10.5px;opacity:.72;font-family:var(--mono)}
+
+  /* player */
+  .player{background:var(--card-2);border:1px solid var(--line-soft);border-radius:12px;padding:16px;margin-top:18px}
+  .progress{
+    height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 10px;cursor:default;
+  }
+  .progress .bar{height:100%;width:0%;background:var(--accent);border-radius:99px;transition:width .12s linear}
+  .ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .speedrow{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:var(--line);
+    flex:1;min-width:150px;outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:17px;height:17px;border-radius:99px;background:var(--accent);
+    border:3px solid var(--card-2);cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:17px;height:17px;border-radius:99px;background:var(--accent);border:3px solid var(--card-2);cursor:pointer;
+  }
+  .lbl{font-size:12.5px;color:var(--text-dim);white-space:nowrap}
+  .lbl b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
+  select{
+    background:var(--card);color:var(--text);border:1.5px solid var(--line);
+    border-radius:9px;padding:9px 11px;font-family:inherit;font-size:13.5px;max-width:100%;
+  }
+  select:focus{outline:none;border-color:var(--accent)}
+  .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px}
+  .seg button{
+    border:none;background:transparent;color:var(--text-dim);font-size:13px;font-weight:550;
+    padding:7px 12px;border-radius:6px;cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#07120f}
+  @media (prefers-color-scheme: light){ .seg button[aria-pressed="true"]{color:#fff} }
+
+  details{border-top:1px solid var(--line-soft);margin-top:16px;padding-top:12px}
+  details summary{cursor:pointer;font-size:13.5px;color:var(--text-dim);font-weight:550;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--accent)}
+  details[open] summary::before{content:"▾ "}
+  .guide{font-size:14px;color:var(--text-dim);margin-top:12px}
+  .guide table{width:100%;border-collapse:collapse;margin:10px 0}
+  .guide td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  .guide td:first-child{font-family:var(--mono);color:var(--text);width:74px;white-space:nowrap}
+  .guide p{margin:8px 0}
+  .note{
+    font-size:13px;color:var(--text-dim);background:var(--card-2);
+    border-left:2.5px solid var(--accent);border-radius:0 8px 8px 0;padding:11px 14px;margin-top:14px;
+  }
+  .note.warn{border-left-color:var(--warn)}
+  footer{color:var(--text-faint);font-size:12.5px;text-align:center;padding:26px 20px 0;line-height:1.7}
+  .err{color:var(--warn);font-size:13.5px;margin-top:10px}
+  .spinner{
+    width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;
+    border-radius:99px;animation:spin .7s linear infinite;display:inline-block;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .kbd{font-family:var(--mono);font-size:11px;background:var(--card-2);border:1px solid var(--line);
+    border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--text-dim)}
+  @media(max-width:560px){
+    header{padding:26px 0 18px} h1{font-size:27px}
+    .card{padding:16px} .langswitch{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Kōrero<span class="dot">.</span></h1>
+  <p class="sub">Type an English sentence — hear it spoken in te reo Māori or Japanese.</p>
+  <div class="statusbar">
+    <span class="pill" id="netpill"><span class="led"></span><span id="nettext">Checking connection…</span></span>
+    <span class="pill" id="voicepill"><span class="led"></span><span id="voicetext">Loading voices…</span></span>
+  </div>
+</header>
+
+<div class="note warn" id="filenote" style="display:none;margin-bottom:16px">
+  <b>You've opened this straight from a folder.</b> Browsers block local files from contacting outside services,
+  so live translation and the native-speaker voice won't work this way. Put the file online — drag it onto
+  <b>netlify.com/drop</b> for a free link — and everything works, including on phones and iPads.
+  The built-in phrasebook works here either way.
+</div>
+
+<div class="card">
+  <h2>Translate into</h2>
+  <div class="langswitch">
+    <button class="langbtn" id="btn-mi" aria-pressed="true" data-lang="mi">
+      <span class="n">Te Reo Māori</span>
+      <span class="m">Aotearoa New Zealand</span>
+    </button>
+    <button class="langbtn" id="btn-ja" aria-pressed="false" data-lang="ja">
+      <span class="n">日本語 · Japanese</span>
+      <span class="m">Nihongo</span>
+    </button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>English sentence</h2>
+  <textarea id="input" placeholder="e.g. Good morning, how are you today?" spellcheck="true"></textarea>
+  <div class="row between mt14">
+    <button class="btn primary big" id="go">Translate &amp; speak</button>
+    <span class="lbl">or press <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span></span>
+  </div>
+  <div class="chips mt14" id="examples"></div>
+  <div class="err" id="err" style="display:none"></div>
+</div>
+
+<div class="card" id="result">
+  <div class="row between">
+    <span class="srcbadge" id="srcbadge">Verified phrasebook</span>
+    <button class="btn icon" id="copy" title="Copy translation">Copy</button>
+  </div>
+
+  <div class="translated" id="translated"></div>
+  <p class="romaji" id="romaji"></p>
+  <p class="literal" id="literal"></p>
+
+  <div class="breakdown" id="breakdown"></div>
+
+  <div class="player">
+    <div class="ctrl">
+      <button class="btn primary" id="play" style="min-width:118px">▶ Play</button>
+      <button class="btn icon" id="stop" title="Stop and rewind">■</button>
+      <button class="btn icon" id="replay" title="Play again from the start">↻</button>
+      <span style="flex:1"></span>
+      <div class="seg" id="modeseg" role="group" aria-label="Playback detail">
+        <button data-mode="sentence" aria-pressed="true">Sentence</button>
+        <button data-mode="word" aria-pressed="false">Word</button>
+        <button data-mode="syllable" aria-pressed="false">Syllable</button>
+      </div>
+    </div>
+
+    <div class="progress" id="progress" title="Click anywhere to jump to that point"><div class="bar" id="bar"></div></div>
+    <div class="row between" style="margin-top:-4px">
+      <span class="lbl" id="timelabel">0:00</span>
+      <span class="lbl" id="sourcelabel"></span>
+    </div>
+
+    <div class="speedrow">
+      <span class="lbl">Speed <b id="ratelabel">0.85×</b></span>
+      <input type="range" id="rate" min="0.3" max="1.3" step="0.05" value="0.85">
+      <div class="seg" id="presetseg">
+        <button data-rate="0.4">Very slow</button>
+        <button data-rate="0.6">Slow</button>
+        <button data-rate="0.85">Normal</button>
+        <button data-rate="1">Natural</button>
+      </div>
+    </div>
+
+    <div class="speedrow">
+      <span class="lbl">Voice</span>
+      <div class="seg" id="sourceseg" role="group" aria-label="Voice source">
+        <button data-src="natural" aria-pressed="true">Native speaker</button>
+        <button data-src="device" aria-pressed="false">Device voice</button>
+      </div>
+    </div>
+
+    <div class="speedrow" id="accentrow">
+      <span class="lbl">Māori via</span>
+      <div class="seg" id="accentseg" role="group" aria-label="Accent preference">
+        <button data-acc="nz" aria-pressed="true">NZ accent</button>
+        <button data-acc="phonetic" aria-pressed="false">Closest sound</button>
+      </div>
+      <label class="lbl" style="display:flex;gap:6px;align-items:center;cursor:pointer" id="respellwrap">
+        <input type="checkbox" id="respell"> respell phonetically
+      </label>
+    </div>
+
+    <div class="speedrow" id="devicevoicerow">
+      <span class="lbl">Device voice</span>
+      <select id="voice" style="flex:1"></select>
+      <label class="lbl" style="display:flex;gap:6px;align-items:center;cursor:pointer" id="longwrap">
+        <input type="checkbox" id="stretch"> stretch long vowels (ā ē ī ō ū)
+      </label>
+    </div>
+    <div class="lbl" id="voicenote" style="margin-top:10px;white-space:normal;line-height:1.55"></div>
+    <div class="note warn" id="engineerr" style="display:none"></div>
+  </div>
+
+  <details id="guidebox">
+    <summary>Pronunciation guide</summary>
+    <div class="guide" id="guide"></div>
+  </details>
+</div>
+
+<footer>
+  Works offline for everything in the built-in phrasebook; anything else needs an internet connection.<br>
+  Machine translation into te reo Māori is imperfect — please have anything important checked by a reo speaker.
+</footer>
+</div>
+
+<script>
+/* =========================================================================
+   PURE:START — no DOM access below this line until PURE:END.
+   (This block is extracted and unit-tested separately.)
+   ========================================================================= */
+
+/* ---------- 1. Curated phrasebook (works with no internet) ---------- */
+const PHRASEBOOK = [
+  ["hello","Kia ora","こんにちは","konnichiwa"],
+  ["hi","Kia ora","こんにちは","konnichiwa"],
+  ["good morning","Mōrena","おはようございます","ohayō gozaimasu"],
+  ["good afternoon","Kia ora","こんにちは","konnichiwa"],
+  ["good evening","Pō mārie","こんばんは","konbanwa"],
+  ["good night","Pō mārie","おやすみなさい","oyasuminasai"],
+  ["goodbye","Haere rā","さようなら","sayōnara"],
+  ["see you later","Ka kite anō","また後で","mata ato de"],
+  ["welcome","Nau mai","ようこそ","yōkoso"],
+  ["thank you","Ngā mihi","ありがとうございます","arigatō gozaimasu"],
+  ["thank you very much","Ngā mihi nui","どうもありがとうございます","dōmo arigatō gozaimasu"],
+  ["thanks","Kia ora","ありがとう","arigatō"],
+  ["please","Tēnā koa","お願いします","onegai shimasu"],
+  ["yes","Āe","はい","hai"],
+  ["no","Kāo","いいえ","iie"],
+  ["how are you","Kei te pēhea koe?","お元気ですか","ogenki desu ka"],
+  ["i am well","Kei te pai ahau","元気です","genki desu"],
+  ["i am good","Kei te pai ahau","元気です","genki desu"],
+  ["what is your name","Ko wai tō ingoa?","お名前は何ですか","onamae wa nan desu ka"],
+  ["where are you from","Nō hea koe?","ご出身はどちらですか","goshusshin wa dochira desu ka"],
+  ["i am from australia","Nō Ahitereiria ahau","オーストラリア出身です","ōsutoraria shusshin desu"],
+  ["i am from new zealand","Nō Aotearoa ahau","ニュージーランド出身です","nyūjīrando shusshin desu"],
+  ["i don't understand","Kāore au i te mārama","わかりません","wakarimasen"],
+  ["i do not understand","Kāore au i te mārama","わかりません","wakarimasen"],
+  ["i understand","Kei te mārama ahau","わかります","wakarimasu"],
+  ["i don't know","Kāore au e mōhio","知りません","shirimasen"],
+  ["do you speak english","Kei te kōrero Pākehā koe?","英語を話せますか","eigo o hanasemasu ka"],
+  ["please speak slowly","Kōrero āta koa","ゆっくり話してください","yukkuri hanashite kudasai"],
+  ["please say that again","Tēnā koa, kōrero anō","もう一度言ってください","mō ichido itte kudasai"],
+  ["excuse me","Aroha mai","すみません","sumimasen"],
+  ["i am sorry","Aroha mai","ごめんなさい","gomen nasai"],
+  ["sorry","Aroha mai","ごめんなさい","gomen nasai"],
+  ["help","Āwhina mai!","助けて","tasukete"],
+  ["where is the toilet","Kei hea te wharepaku?","トイレはどこですか","toire wa doko desu ka"],
+  ["how much is this","E hia te utu?","これはいくらですか","kore wa ikura desu ka"],
+  ["i am hungry","Kei te hiakai ahau","お腹が空きました","onaka ga sukimashita"],
+  ["i am thirsty","Kei te hiainu ahau","喉が渇きました","nodo ga kawakimashita"],
+  ["delicious","Reka","おいしい","oishii"],
+  ["good","Pai","いい","ii"],
+  ["very good","Tino pai","とてもいい","totemo ii"],
+  ["well done","Ka pai","よくできました","yoku dekimashita"],
+  ["beautiful","Ātaahua","美しい","utsukushii"],
+  ["love","Aroha","愛","ai"],
+  ["i love you","Aroha ana ahau ki a koe","愛しています","aishite imasu"],
+  ["family","Whānau","家族","kazoku"],
+  ["friend","Hoa","友達","tomodachi"],
+  ["teacher","Kaiako","先生","sensei"],
+  ["student","Ākonga","学生","gakusei"],
+  ["school","Kura","学校","gakkō"],
+  ["water","Wai","水","mizu"],
+  ["food","Kai","食べ物","tabemono"],
+  ["house","Whare","家","ie"],
+  ["land","Whenua","土地","tochi"],
+  ["sea","Moana","海","umi"],
+  ["mountain","Maunga","山","yama"],
+  ["sky","Rangi","空","sora"],
+  ["sun","Rā","太陽","taiyō"],
+  ["moon","Marama","月","tsuki"],
+  ["star","Whetū","星","hoshi"],
+  ["rain","Ua","雨","ame"],
+  ["wind","Hau","風","kaze"],
+  ["fire","Ahi","火","hi"],
+  ["child","Tamaiti","子供","kodomo"],
+  ["children","Tamariki","子供たち","kodomotachi"],
+  ["man","Tāne","男の人","otoko no hito"],
+  ["woman","Wahine","女の人","onna no hito"],
+  ["today","I tēnei rā","今日","kyō"],
+  ["tomorrow","Āpōpō","明日","ashita"],
+  ["yesterday","Inanahi","昨日","kinō"],
+  ["one two three","Tahi, rua, toru","一、二、三","ichi, ni, san"],
+  ["take care","Noho ora mai","気をつけて","ki o tsukete"],
+  ["good luck","Kia kaha","頑張って","ganbatte"],
+  ["be strong","Kia kaha","強くあれ","tsuyoku are"],
+  ["congratulations","Ngā mihi nui","おめでとうございます","omedetō gozaimasu"],
+  ["happy birthday","Rā whānau ki a koe","お誕生日おめでとう","otanjōbi omedetō"],
+  ["what time is it","He aha te wā?","今何時ですか","ima nanji desu ka"],
+  ["where are you going","Kei te haere koe ki hea?","どこへ行きますか","doko e ikimasu ka"],
+  ["come here","Haere mai","こっちに来て","kotchi ni kite"],
+  ["sit down","E noho","座ってください","suwatte kudasai"],
+  ["stand up","E tū","立ってください","tatte kudasai"],
+  ["listen","Whakarongo","聞いてください","kiite kudasai"],
+  ["look","Titiro","見てください","mite kudasai"],
+  ["be quiet","Turituri","静かにしてください","shizuka ni shite kudasai"],
+  ["let's go","Kia haere tātou","行きましょう","ikimashō"],
+  ["i am learning the language","Kei te ako ahau i te reo","言語を勉強しています","gengo o benkyō shite imasu"],
+  ["nice to meet you","Kia ora, he pai te tūtaki ki a koe","はじめまして","hajimemashite"],
+  ["my name is kate","Ko Kate tōku ingoa","私の名前はケイトです","watashi no namae wa keito desu"]
+];
+
+const PB_INDEX = (function(){
+  const m = Object.create(null);
+  for (const row of PHRASEBOOK){ if(!(row[0] in m)) m[row[0]] = row; }
+  return m;
+})();
+
+function normalizeKey(s){
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[.,!?¡¿;:"“”()\[\]]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function lookupPhrase(text){
+  const k = normalizeKey(text);
+  if (!k) return null;
+  if (PB_INDEX[k]) return PB_INDEX[k];
+  // tolerate a leading politeness word or trailing "please"
+  const k2 = k.replace(/^(hey|ok|okay|so|um|well)\s+/, "").replace(/\s+please$/, "");
+  if (k2 !== k && PB_INDEX[k2]) return PB_INDEX[k2];
+  // tolerate contraction differences
+  const k3 = k.replace(/\bi'm\b/g, "i am").replace(/\bdon't\b/g, "do not").replace(/\blet's\b/g,"let us");
+  if (PB_INDEX[k3]) return PB_INDEX[k3];
+  const k4 = k.replace(/\bi am\b/g,"i'm").replace(/\bdo not\b/g,"don't");
+  if (PB_INDEX[k4]) return PB_INDEX[k4];
+  return null;
+}
+
+/* ---------- 2. Māori phonetics ---------- */
+const MI_VOWELS = "aeiouāēīōū";
+const MI_LONG = { "ā":"a", "ē":"e", "ī":"i", "ō":"o", "ū":"u" };
+
+/* Split a Māori word into teaching syllables: every syllable is
+   (optional consonant) + exactly one vowel. Matches how te reo is taught:
+   Ao-te-a-ro-a, wha-ka-ro-ngo, ki-a o-ra. */
+function syllabifyMaoriWord(word){
+  const w = String(word || "");
+  const out = [];
+  let i = 0, pending = "";
+  while (i < w.length){
+    const two = w.slice(i, i + 2).toLowerCase();
+    const one = w[i], lower = one.toLowerCase();
+    if (two === "ng" || two === "wh"){ pending += w.slice(i, i + 2); i += 2; continue; }
+    if ("hkmnprtw".includes(lower)){ pending += one; i += 1; continue; }
+    if (MI_VOWELS.includes(lower)){ out.push(pending + one); pending = ""; i += 1; continue; }
+    // punctuation / unknown character: flush
+    if (pending){ out.push(pending); pending = ""; }
+    if (out.length) out[out.length - 1] += one; else out.push(one);
+    i += 1;
+  }
+  if (pending){ if (out.length) out[out.length - 1] += pending; else out.push(pending); }
+  return out.filter(Boolean);
+}
+
+function syllabifyMaori(text){
+  return String(text || "").split(/(\s+)/).filter(s => s.trim()).map(word => ({
+    word,
+    syllables: syllabifyMaoriWord(word)
+  }));
+}
+
+/* Respell a Māori syllable using English spelling conventions, so an English
+   voice lands close to the real sound. */
+function respellSyllableEnglish(syl, prevOut){
+  const s = syl.toLowerCase();
+  const m = s.match(/^(ng|wh|[hkmnprtw])?([aeiouāēīōū])(.*)$/);
+  if (!m) return { out: s, carryToPrev: "" };
+  let [, cons = "", vowel] = m;
+  let carry = "";
+  let c = cons;
+  if (c === "wh") c = "f";
+  else if (c === "ng"){
+    // English can't start a syllable with /ŋ/. Hang it on the end of the
+    // previous syllable instead — "ra-ngi" becomes "rang-ee", which English
+    // voices render close to the real sound and without an intruding /g/.
+    if (prevOut){ carry = "ng"; c = ""; } else { c = "ng"; }
+  }
+  const long = vowel in MI_LONG;
+  const base = long ? MI_LONG[vowel] : vowel;
+  const vmap = { a:"ah", e:"eh", i:"ee", o:"oh", u:"oo" };
+  return { out: c + vmap[base], carryToPrev: carry };
+}
+
+function maoriToEnglishRespell(text){
+  return String(text || "").split(/(\s+)/).map(chunk => {
+    if (!chunk.trim()) return " ";
+    const clean = chunk.replace(/[^a-zA-ZāēīōūĀĒĪŌŪ]/g, "");
+    if (!clean) return "";
+    const syls = syllabifyMaoriWord(clean);
+    const parts = [];
+    for (const syl of syls){
+      const r = respellSyllableEnglish(syl, parts.length ? parts[parts.length - 1] : "");
+      if (r.carryToPrev && parts.length){
+        const p = parts.length - 1;
+        // "roh" + "ng" reads better in English as "rong" than "rohng"
+        // ("oo" stays: English reads "ung" as /ʌŋ/, but "oong" as /uŋ/)
+        const shorten = { ah:"a", eh:"e", ee:"i", oh:"o" };
+        parts[p] = parts[p].replace(/(ah|eh|ee|oh)$/, v => shorten[v]) + r.carryToPrev;
+      }
+      parts.push(r.out);
+    }
+    return parts.join("-");
+  }).join("").replace(/\s+/g, " ").trim();
+}
+
+/* Respell for a "clean-vowel" proxy voice (Filipino / Indonesian / Malay /
+   Swahili). Those languages already have Māori's exact vowels, ng and w. */
+function maoriToCleanVowel(text, stretchLong){
+  let s = String(text || "");
+  s = s.replace(/wh/g, "f").replace(/Wh/g, "F").replace(/WH/g, "F");
+  s = s.replace(/[āēīōū]/g, ch => stretchLong ? MI_LONG[ch] + MI_LONG[ch] : MI_LONG[ch]);
+  s = s.replace(/[ĀĒĪŌŪ]/g, ch => {
+    const lower = MI_LONG[ch.toLowerCase()];
+    return stretchLong ? lower.toUpperCase() + lower : lower.toUpperCase();
+  });
+  return s;
+}
+
+/* ---------- 3. Voice ranking ---------- */
+/* Browsers ship no te reo Māori voice on any mainstream OS. Rank real Māori
+   first anyway, then languages whose sound system fits Māori, then English. */
+const MI_PROXY_ORDER = ["fil", "tl", "id", "ms", "sw", "haw", "to", "sm", "mi"];
+
+function voiceStrategy(voice){
+  if (!voice) return "clean";
+  const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+  const name = (voice.name || "").toLowerCase();
+  if (lang.startsWith("mi") || /m[āa]ori/.test(name)) return "native";
+  const base = lang.split("-")[0];
+  if (MI_PROXY_ORDER.includes(base)) return "clean";
+  if (base === "en") return "english";
+  if (["es","it","pt","ca","gl","eu","ro","sw","haw"].includes(base)) return "clean";
+  return "clean";
+}
+
+/* Two defensible orderings, because they optimise for different things.
+   "nz"      — a New Zealand accent above all else. An en-NZ voice is trained
+               on NZ speech including Māori place names, so it carries the
+               right accent even though it is an English voice.
+   "phonetic"— the closest available *sound system*. Filipino, Indonesian and
+               Hawaiian share Māori's five pure vowels, its ng and its tapped r,
+               so the syllables land correctly, in a foreign accent. */
+function scoreVoiceForMaori(voice, preference){
+  const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+  const base = lang.split("-")[0];
+  const name = (voice.name || "").toLowerCase();
+  const natural = /(natural|neural|online|premium|enhanced)/.test(name) ? 12 : 0;
+
+  if (base === "mi" || /m[āa]ori/.test(name)) return 2000;   // a real reo voice always wins
+
+  if (preference !== "phonetic"){
+    if (lang === "en-nz") return 1000 + natural;
+    if (base === "haw") return 900;
+    if (base === "fil" || base === "tl") return 880;
+    if (base === "id") return 870;
+    if (base === "ms") return 860;
+    if (base === "sw") return 850;
+    if (base === "sm" || base === "to") return 840;
+    if (lang === "en-au") return 700 + natural;
+    if (lang === "en-gb") return 650 + natural;
+    if (base === "en") return 600 + natural;
+    return 100;
+  }
+  if (base === "haw") return 1000;
+  if (base === "fil" || base === "tl") return 980;
+  if (base === "id") return 960;
+  if (base === "ms") return 950;
+  if (base === "sw") return 930;
+  if (base === "sm" || base === "to") return 920;
+  if (lang === "en-nz") return 800 + natural;
+  if (lang === "en-au") return 660;
+  if (base === "en") return 600;
+  if (base === "es" || base === "it") return 500;
+  return 100;
+}
+
+function scoreVoiceForJapanese(voice){
+  const lang = (voice.lang || "").toLowerCase().replace("_", "-");
+  const name = (voice.name || "").toLowerCase();
+  if (lang === "ja-jp" || lang === "ja"){
+    let s = 1000;
+    if (/(kyoko|otoya|google|nanami|ayumi|haruka|siri|premium|enhanced|natural)/.test(name)) s += 50;
+    if (/(compact|eloquence)/.test(name)) s -= 40;
+    return s;
+  }
+  if (lang.startsWith("ja")) return 900;
+  return 0;
+}
+
+function pickVoices(voices, lang, preference){
+  const scorer = lang === "ja"
+    ? (v => scoreVoiceForJapanese(v))
+    : (v => scoreVoiceForMaori(v, preference || "nz"));
+  return voices
+    .map(v => ({ v, s: scorer(v) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.v.name.localeCompare(b.v.name))
+    .map(x => x.v);
+}
+
+/* ---------- 4. Kana → romaji (fallback when the API gives no reading) ---- */
+const KANA = {
+  "きゃ":"kya","きゅ":"kyu","きょ":"kyo","しゃ":"sha","しゅ":"shu","しょ":"sho",
+  "ちゃ":"cha","ちゅ":"chu","ちょ":"cho","にゃ":"nya","にゅ":"nyu","にょ":"nyo",
+  "ひゃ":"hya","ひゅ":"hyu","ひょ":"hyo","みゃ":"mya","みゅ":"myu","みょ":"myo",
+  "りゃ":"rya","りゅ":"ryu","りょ":"ryo","ぎゃ":"gya","ぎゅ":"gyu","ぎょ":"gyo",
+  "じゃ":"ja","じゅ":"ju","じょ":"jo","びゃ":"bya","びゅ":"byu","びょ":"byo",
+  "ぴゃ":"pya","ぴゅ":"pyu","ぴょ":"pyo",
+  "あ":"a","い":"i","う":"u","え":"e","お":"o",
+  "か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko",
+  "さ":"sa","し":"shi","す":"su","せ":"se","そ":"so",
+  "た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to",
+  "な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no",
+  "は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho",
+  "ま":"ma","み":"mi","む":"mu","め":"me","も":"mo",
+  "や":"ya","ゆ":"yu","よ":"yo",
+  "ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro",
+  "わ":"wa","を":"o","ん":"n",
+  "が":"ga","ぎ":"gi","ぐ":"gu","げ":"ge","ご":"go",
+  "ざ":"za","じ":"ji","ず":"zu","ぜ":"ze","ぞ":"zo",
+  "だ":"da","ぢ":"ji","づ":"zu","で":"de","ど":"do",
+  "ば":"ba","び":"bi","ぶ":"bu","べ":"be","ぼ":"bo",
+  "ぱ":"pa","ぴ":"pi","ぷ":"pu","ぺ":"pe","ぽ":"po",
+  "ぁ":"a","ぃ":"i","ぅ":"u","ぇ":"e","ぉ":"o"
+};
+
+function kataToHira(s){
+  return String(s || "").replace(/[ァ-ヶ]/g, ch =>
+    String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+function kanaToRomaji(input){
+  const s = kataToHira(String(input || ""));
+  let out = "", i = 0;
+  while (i < s.length){
+    const ch = s[i];
+    if (ch === "ー"){ // long mark: repeat the previous vowel
+      const last = out[out.length - 1];
+      if ("aeiou".includes(last)) out += last;
+      i++; continue;
+    }
+    if (ch === "っ"){ // small tsu: double the next consonant
+      const nxt = KANA[s.slice(i + 1, i + 3)] || KANA[s[i + 1]];
+      if (nxt) out += nxt[0] === "c" ? "t" : nxt[0];
+      i++; continue;
+    }
+    const two = s.slice(i, i + 2);
+    if (KANA[two]){ out += KANA[two]; i += 2; continue; }
+    if (KANA[ch]){ out += KANA[ch]; i += 1; continue; }
+    out += ch; i += 1;
+  }
+  return out;
+}
+
+/* Turn raw kana spellings into the macron romaji people actually read:
+   "doumo" → "dōmo", "koohii" → "kōhī". */
+function tidyRomaji(s){
+  return String(s || "")
+    .replace(/ou/g, "ō").replace(/oo/g, "ō")
+    .replace(/uu/g, "ū").replace(/ii/g, "ī").replace(/ee/g, "ē");
+}
+
+/* Romaji for one displayed chunk, with the two particles that are written
+   one way and said another. */
+function romajiForToken(text){
+  const t = String(text || "").trim();
+  if (t === "は") return "wa";
+  if (t === "へ") return "e";
+  if (t === "を") return "o";
+  if (t === "こんにちは") return "konnichiwa";
+  if (t === "こんばんは") return "konbanwa";
+  if (!isMostlyKana(t)) return "";
+  return tidyRomaji(kanaToRomaji(t));
+}
+
+function hasKanji(s){ return /[一-鿿]/.test(String(s || "")); }
+function isMostlyKana(s){
+  const t = String(s || "").replace(/[\s、。！？]/g, "");
+  if (!t) return false;
+  const kana = (t.match(/[぀-ヿ]/g) || []).length;
+  return kana / t.length > 0.85;
+}
+
+/* ---------- 5. Response parsers for the free translation endpoints ------- */
+function parseGoogleResponse(data){
+  if (!data || !Array.isArray(data[0])) return null;
+  let text = "", translit = "";
+  for (const seg of data[0]){
+    if (!Array.isArray(seg)) continue;
+    if (typeof seg[0] === "string") text += seg[0];
+    else if (seg[0] == null && typeof seg[2] === "string") translit += seg[2];
+  }
+  text = text.trim();
+  return text ? { text, translit: translit.trim() } : null;
+}
+
+function parseMyMemoryResponse(data){
+  const t = data && data.responseData && data.responseData.translatedText;
+  if (typeof t !== "string" || !t.trim()) return null;
+  if (/^(no query specified|invalid|mymemory warning)/i.test(t.trim())) return null;
+  return { text: t.trim(), translit: "" };
+}
+
+/* ---------- 6. Tokenising for highlight / click-to-hear ---------- */
+function tokenize(text, lang){
+  const s = String(text || "");
+  const tokens = [];
+  if (lang === "ja" && typeof Intl !== "undefined" && Intl.Segmenter){
+    try {
+      const seg = new Intl.Segmenter("ja", { granularity: "word" });
+      for (const p of seg.segment(s)){
+        tokens.push({ text: p.segment, start: p.index, end: p.index + p.segment.length,
+                      speakable: /\S/.test(p.segment) });
+      }
+      if (tokens.length) return tokens;
+    } catch(e){ /* fall through */ }
+  }
+  const re = /\S+|\s+/g; let m;
+  while ((m = re.exec(s)) !== null){
+    tokens.push({ text: m[0], start: m.index, end: m.index + m[0].length,
+                  speakable: /\S/.test(m[0]) });
+  }
+  return tokens;
+}
+
+/* Which whitespace-delimited word does a character index fall in?
+   Used to map a speech boundary event back onto the displayed words. */
+function wordIndexAtChar(text, charIndex){
+  const s = String(text || "");
+  const upto = s.slice(0, Math.max(0, charIndex));
+  const words = upto.split(/\s+/).filter(Boolean);
+  const endsWithSpace = /\s$/.test(upto);
+  return Math.max(0, words.length - (endsWithSpace ? 0 : 1));
+}
+
+function estimateMs(text, rate, lang){
+  const per = lang === "ja" ? 105 : 68;      // ms per character at rate 1
+  const n = String(text || "").length;
+  return Math.max(500, (n * per) / Math.max(0.2, rate) + 260);
+}
+
+/* ---------- 7. Natural (online) voice ----------
+   The device's own voices are only as good as whatever the OS has installed,
+   and no OS ships te reo Māori at all. Google Translate's own audio endpoint
+   returns a real, natively-accented recording for both mi and ja as an MP3,
+   which an <audio> element can play, scrub, pause and slow down properly. */
+
+const TTS_MAX = 190;   // the endpoint truncates beyond ~200 characters
+
+function ttsChunks(text){
+  const s = String(text || "").trim();
+  if (!s) return [];
+  if (s.length <= TTS_MAX) return [s];
+  const out = [];
+  // Split after sentence enders (Latin and Japanese), keeping the separator
+  // attached so the pieces rejoin to exactly the original text. Written with a
+  // capturing split rather than a lookbehind so it parses on older Safari too.
+  const raw = s.split(/([.!?。！？、,]\s+)/);
+  const pieces = [];
+  for (let i = 0; i < raw.length; i += 2){
+    const p = (raw[i] || "") + (raw[i + 1] || "");
+    if (p) pieces.push(p);
+  }
+  let buf = "";
+  const push = p => {
+    if ((buf + p).length <= TTS_MAX){ buf += p; return; }
+    if (buf) out.push(buf.trim());
+    if (p.length <= TTS_MAX){ buf = p; return; }
+    let rest = p;
+    while (rest.length > TTS_MAX){
+      let cut = rest.lastIndexOf(" ", TTS_MAX);
+      if (cut < TTS_MAX * 0.5) cut = TTS_MAX;
+      out.push(rest.slice(0, cut).trim());
+      rest = rest.slice(cut);
+    }
+    buf = rest;
+  };
+  pieces.forEach(push);
+  if (buf.trim()) out.push(buf.trim());
+  return out.filter(Boolean);
+}
+
+function ttsUrl(text, lang, idx, total, host){
+  const base = host === "alt"
+    ? "https://translate.googleapis.com/translate_tts"
+    : "https://translate.google.com/translate_tts";
+  return base +
+    "?ie=UTF-8&client=tw-ob" +
+    "&tl=" + encodeURIComponent(lang) +
+    "&q=" + encodeURIComponent(text) +
+    "&total=" + (total || 1) +
+    "&idx=" + (idx || 0) +
+    "&textlen=" + text.length +
+    "&prev=input";
+}
+
+function ttsLangTag(lang){ return lang === "ja" ? "ja" : "mi"; }
+
+/* Where in a multi-chunk read does a 0–1 scrub position land?
+   Chunks are weighted by their character length. */
+function seekTarget(chunks, fraction){
+  const lens = chunks.map(c => Math.max(1, c.length));
+  const total = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  const want = Math.max(0, Math.min(0.9999, fraction)) * total;
+  for (let i = 0; i < lens.length; i++){
+    if (want < acc + lens[i]) return { index: i, within: (want - acc) / lens[i] };
+    acc += lens[i];
+  }
+  return { index: lens.length - 1, within: 0.999 };
+}
+
+function chunkProgress(chunks, index, within){
+  const lens = chunks.map(c => Math.max(1, c.length));
+  const total = lens.reduce((a, b) => a + b, 0);
+  const before = lens.slice(0, index).reduce((a, b) => a + b, 0);
+  return (before + (lens[index] || 0) * Math.max(0, Math.min(1, within))) / total;
+}
+
+/* =========================================================================
+   PURE:END
+   ========================================================================= */
+</script>
+<script>
+/* ---------- 8. App state ---------- */
+const $ = id => document.getElementById(id);
+const synth = window.speechSynthesis;
+const IS_FILE = location.protocol === "file:";
+
+const state = {
+  lang: "mi",
+  display: "",
+  romaji: "",
+  source: "phrasebook",
+  tokens: [],
+  voice: null,
+  voices: [],
+  rate: 0.85,
+  mode: "sentence",
+  stretch: false,
+  accent: "nz",             // "nz" = New Zealand voice | "phonetic" = closest sound system
+  respell: null,            // null = decide automatically, else forced on/off
+  engine: "natural",        // "natural" (online recording) | "device" (OS voice)
+  naturalOk: { mi: null, ja: null }   // null = untested, true/false = probed
+};
+
+const EXAMPLES = {
+  mi: ["Good morning","How are you?","Thank you very much","Welcome to our school","The mountain is beautiful","See you later"],
+  ja: ["Good morning","How are you?","Where is the train station?","This food is delicious","I am learning Japanese","See you later"]
+};
+
+/* =========================================================================
+   9. NATURAL VOICE ENGINE — real recordings, scrubbable like a music player
+   ========================================================================= */
+const nat = {
+  el: null,
+  chunks: [],
+  index: 0,
+  active: false,
+  pendingSeek: null,
+  urlHost: "main",
+  cache: new Map()
+};
+
+function audioEl(){
+  if (!nat.el){
+    const a = new Audio();
+    a.preload = "auto";
+    a.addEventListener("ended", () => {
+      if (!nat.active) return;
+      if (nat.index + 1 < nat.chunks.length){ nat.index++; loadChunk(nat.index, 0, true); }
+      else finishPlayback();
+    });
+    a.addEventListener("timeupdate", () => { if (nat.active) paintProgress(); });
+    a.addEventListener("error", () => { if (nat.active) handleNaturalFailure(); });
+    nat.el = a;
+  }
+  return nat.el;
+}
+
+function applyRateToAudio(){
+  const a = audioEl();
+  a.preservesPitch = true;
+  a.mozPreservesPitch = true;
+  a.webkitPreservesPitch = true;
+  a.playbackRate = Math.max(0.25, Math.min(2, state.rate));
+}
+
+function loadChunk(i, startFraction, autoplay){
+  const a = audioEl();
+  const text = nat.chunks[i];
+  a.src = ttsUrl(text, ttsLangTag(state.lang), i, nat.chunks.length, nat.urlHost);
+  applyRateToAudio();
+  nat.pendingSeek = startFraction || 0;
+  const onReady = () => {
+    a.removeEventListener("loadedmetadata", onReady);
+    if (nat.pendingSeek && isFinite(a.duration)) a.currentTime = a.duration * nat.pendingSeek;
+    nat.pendingSeek = null;
+    applyRateToAudio();
+  };
+  a.addEventListener("loadedmetadata", onReady);
+  if (autoplay){
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { if (nat.active) handleNaturalFailure(); });
+  }
+}
+
+function handleNaturalFailure(){
+  state.naturalOk[state.lang] = false;
+  nat.active = false;
+  try { audioEl().pause(); } catch(e){}
+  setEngine("device", true);
+  showSourceLabel();
+  if (state.display){
+    $("engineerr").style.display = "block";
+    $("engineerr").innerHTML = IS_FILE
+      ? "The native-speaker audio couldn't load — most likely because this page is open as a local file. Put it online (or use the hosted link) and it will work. Switched to this device's own voice for now."
+      : "The native-speaker audio couldn't load just now. Switched to this device's own voice — press <b>Native speaker</b> to try again.";
+  }
+  if (player.playing) startPlayback(0);
+}
+
+function naturalPlay(){
+  nat.active = true;
+  applyRateToAudio();
+  const p = audioEl().play();
+  if (p && p.catch) p.catch(() => handleNaturalFailure());
+}
+
+function naturalStartFrom(fraction){
+  const t = seekTarget(nat.chunks, fraction || 0);
+  nat.index = t.index;
+  nat.active = true;
+  loadChunk(t.index, t.within, true);
+}
+
+/* =========================================================================
+   10. PLAYER — one set of controls over both engines
+   ========================================================================= */
+const player = {
+  queue: [], qi: 0,
+  playing: false, paused: false, stopping: false,
+  gotBoundary: false, segStartChar: 0,
+  startedAt: 0, pausedAt: 0, estimate: 1, raf: 0, keepalive: 0
+};
+
+function usingNatural(){ return state.engine === "natural" && state.naturalOk[state.lang] !== false; }
+
+function togglePlay(){
+  if (!state.display) return;
+  if (!player.playing){ startPlayback(0); return; }
+  if (player.paused) resumePlayback(); else pausePlayback();
+}
+
+function startPlayback(fromFraction){
+  player.playing = true; player.paused = false; player.stopping = false;
+  updatePlayButton();
+  if (usingNatural() && state.mode === "sentence"){
+    nat.chunks = ttsChunks(state.display);
+    naturalStartFrom(fromFraction || 0);
+  } else {
+    stopNatural();
+    player.queue = buildQueue();
+    player.qi = 0;
+    runQueue();
+    startKeepalive();
+    tickProgress();
+  }
+  showSourceLabel();
+}
+
+function pausePlayback(){
+  player.paused = true;
+  if (usingNatural() && state.mode === "sentence"){ try { audioEl().pause(); } catch(e){} }
+  else { try { synth.pause(); } catch(e){} player.pausedAt = performance.now() - player.startedAt; cancelAnimationFrame(player.raf); }
+  updatePlayButton();
+}
+
+function resumePlayback(){
+  player.paused = false;
+  if (usingNatural() && state.mode === "sentence"){ naturalPlay(); }
+  else { synth.resume(); player.startedAt = performance.now() - (player.pausedAt || 0); tickProgress(); }
+  updatePlayButton();
+}
+
+function stopNatural(){
+  nat.active = false;
+  try { const a = audioEl(); a.pause(); a.removeAttribute("src"); a.load(); } catch(e){}
+}
+
+function stopSpeech(){
+  player.stopping = true;
+  stopNatural();
+  try { synth.cancel(); } catch(e){}
+  player.playing = false; player.paused = false; player.qi = 0;
+  stopKeepalive();
+  cancelAnimationFrame(player.raf);
+  clearHighlight();
+  setProgress(0);
+  $("timelabel").textContent = "0:00";
+  updatePlayButton();
+  setTimeout(() => { player.stopping = false; }, 30);
+}
+
+function finishPlayback(){
+  player.playing = false; player.paused = false;
+  nat.active = false;
+  stopKeepalive();
+  cancelAnimationFrame(player.raf);
+  setProgress(1);
+  clearHighlight();
+  updatePlayButton();
+  setTimeout(() => { if (!player.playing){ setProgress(0); $("timelabel").textContent = "0:00"; } }, 900);
+}
+
+function seekTo(fraction){
+  if (!state.display) return;
+  if (usingNatural() && state.mode === "sentence"){
+    const wasPlaying = player.playing && !player.paused;
+    const t = seekTarget(nat.chunks.length ? nat.chunks : (nat.chunks = ttsChunks(state.display)), fraction);
+    if (!player.playing){ player.playing = true; player.paused = !wasPlaying; }
+    nat.index = t.index;
+    nat.active = true;
+    if (nat.chunks.length === 1 && audioEl().src && isFinite(audioEl().duration)){
+      audioEl().currentTime = audioEl().duration * t.within;
+      if (wasPlaying) naturalPlay(); else { audioEl().pause(); player.paused = true; }
+    } else {
+      loadChunk(t.index, t.within, wasPlaying);
+      if (!wasPlaying) player.paused = true;
+    }
+    updatePlayButton();
+    paintProgress();
+  } else {
+    // the device engine can't seek mid-utterance; jump to the nearest word
+    const words = state.tokens.filter(t => t.speakable);
+    const target = Math.floor(fraction * words.length);
+    state.mode = state.mode === "sentence" ? "word" : state.mode;
+    updateModeUI();
+    stopSpeech();
+    player.playing = true; player.paused = false;
+    player.queue = buildQueue();
+    player.qi = Math.max(0, Math.min(player.queue.length - 1, target));
+    updatePlayButton();
+    runQueue(); startKeepalive(); tickProgress();
+  }
+}
+
+function applyRateChange(){
+  if (usingNatural() && state.mode === "sentence"){ applyRateToAudio(); return; }
+  if (!player.playing) return;
+  const item = player.queue[player.qi];
+  if (!item) return;
+  const wasPaused = player.paused;
+  player.stopping = true;
+  try { synth.cancel(); } catch(e){}
+  player.stopping = false;
+  if (state.mode === "sentence" && player.gotBoundary && player.segStartChar > 0){
+    player.queue[player.qi] = { ...item, speak: item.speak.slice(player.segStartChar) };
+  }
+  player.paused = false;
+  runQueue();
+  if (wasPaused) setTimeout(() => { synth.pause(); player.paused = true; updatePlayButton(); }, 60);
+  updatePlayButton();
+}
+
+function updatePlayButton(){
+  const b = $("play");
+  if (player.playing && !player.paused) b.textContent = "❙❙ Pause";
+  else if (player.playing && player.paused) b.textContent = "▶ Resume";
+  else b.textContent = "▶ Play";
+}
+
+/* =========================================================================
+   11. DEVICE VOICE ENGINE (offline fallback + word/syllable drilling)
+   ========================================================================= */
+/* Whether to hand an English voice the Māori spelling as written, or a
+   phonetic respelling. A New Zealand voice is trained on NZ speech including
+   Māori place names, so it usually does better with the real spelling; other
+   English voices mangle it and need the respelling. */
+function shouldRespell(){
+  if (state.respell !== null) return state.respell;
+  const lang = (state.voice && state.voice.lang || "").toLowerCase().replace("_", "-");
+  return lang !== "en-nz";
+}
+
+function speakStringFor(displayChunk){
+  if (state.lang === "ja") return displayChunk;
+  const strat = voiceStrategy(state.voice);
+  if (strat === "native") return displayChunk;
+  if (strat === "english") return shouldRespell() ? maoriToEnglishRespell(displayChunk) : displayChunk;
+  return maoriToCleanVowel(displayChunk, state.stretch);
+}
+
+function buildQueue(){
+  const useNatural = usingNatural();
+  const q = [];
+  const add = (displayChunk, tokenIndex, gap, label) => {
+    const clean = String(displayChunk).replace(/[、。！？!?.,]/g, "").trim();
+    if (!clean) return;
+    q.push({ display: clean, speak: useNatural ? clean : speakStringFor(clean), tokenIndex, gap, label });
+  };
+  if (state.mode === "sentence"){
+    q.push({ display: state.display,
+             speak: useNatural ? state.display : speakStringFor(state.display),
+             tokenIndex: -1, gap: 0 });
+    return q;
+  }
+  if (state.lang === "mi" && state.mode === "syllable"){
+    syllabifyMaori(state.display).forEach(w => {
+      w.syllables.forEach(syl => add(syl.replace(/[^a-zA-ZāēīōūĀĒĪŌŪ]/g, ""), -1, 190, syl));
+      q.push({ display: "", speak: "", tokenIndex: -1, gap: 300 });
+    });
+    return q;
+  }
+  state.tokens.forEach((tk, i) => { if (tk.speakable) add(tk.text, i, state.mode === "syllable" ? 240 : 150); });
+  return q;
+}
+
+function utteranceFor(text){
+  const u = new SpeechSynthesisUtterance(text);
+  if (state.voice){ u.voice = state.voice; u.lang = state.voice.lang; }
+  else u.lang = state.lang === "ja" ? "ja-JP" : "mi-NZ";
+  u.rate = state.rate; u.pitch = 1; u.volume = 1;
+  return u;
+}
+
+/* Play one queue item. In natural mode each item is its own short recording,
+   which is what makes word-by-word and syllable-by-syllable drilling work
+   with a real voice. */
+function runQueue(){
+  if (player.stopping) return;
+  if (player.qi >= player.queue.length){ finishPlayback(); return; }
+  const item = player.queue[player.qi];
+
+  if (!item.speak || !item.speak.trim()){
+    player.qi++;
+    setTimeout(runQueue, item.gap || 0);
+    return;
+  }
+
+  if (item.tokenIndex >= 0) highlightToken(item.tokenIndex);
+  else if (state.mode !== "sentence") highlightSyllable(player.qi);
+
+  player.gotBoundary = false;
+  player.segStartChar = 0;
+  player.startedAt = performance.now();
+  player.estimate = estimateMs(item.speak, state.rate, state.lang);
+
+  if (usingNatural()){
+    const a = audioEl();
+    nat.active = true;
+    nat.chunks = [item.display];
+    a.src = ttsUrl(item.display, ttsLangTag(state.lang), 0, 1, nat.urlHost);
+    applyRateToAudio();
+    a.onended = null;
+    const next = () => {
+      a.removeEventListener("ended", next);
+      if (player.stopping || !player.playing) return;
+      player.qi++;
+      setTimeout(runQueue, item.gap || 0);
+    };
+    a.addEventListener("ended", next);
+    const p = a.play();
+    if (p && p.catch) p.catch(() => handleNaturalFailure());
+    return;
+  }
+
+  const u = utteranceFor(item.speak);
+  u.onboundary = ev => {
+    if (typeof ev.charIndex !== "number") return;
+    player.gotBoundary = true;
+    if (state.mode === "sentence"){
+      highlightWordIndex(wordIndexAtChar(item.speak, ev.charIndex));
+      player.segStartChar = ev.charIndex;
+    }
+  };
+  u.onend = () => {
+    if (player.stopping) return;
+    player.qi++;
+    if (item.gap) setTimeout(runQueue, item.gap); else runQueue();
+  };
+  u.onerror = ev => {
+    if (player.stopping || (ev && (ev.error === "interrupted" || ev.error === "canceled"))) return;
+    player.qi++; runQueue();
+  };
+  synth.speak(u);
+}
+
+function speakOne(displayChunk, tokenIndex){
+  stopSpeech();
+  const clean = displayChunk.replace(/[、。！？!?.,]/g, "").trim();
+  if (!clean) return;
+  if (tokenIndex >= 0) highlightToken(tokenIndex);
+  if (usingNatural()){
+    const a = audioEl();
+    nat.active = false;
+    a.src = ttsUrl(clean, ttsLangTag(state.lang), 0, 1, nat.urlHost);
+    applyRateToAudio();
+    a.play().then(() => {}).catch(() => {
+      state.naturalOk[state.lang] = false; setEngine("device", true); speakOne(displayChunk, tokenIndex);
+    });
+    const done = () => { a.removeEventListener("ended", done); clearHighlight(); };
+    a.addEventListener("ended", done);
+    return;
+  }
+  const u = utteranceFor(speakStringFor(clean));
+  u.onend = () => clearHighlight();
+  u.onerror = () => clearHighlight();
+  synth.speak(u);
+}
+
+/* Chrome silently drops long speech after ~15s; a pause/resume nudge keeps it alive. */
+function startKeepalive(){
+  stopKeepalive();
+  player.keepalive = setInterval(() => {
+    if (!usingNatural() && player.playing && !player.paused && synth.speaking){ synth.pause(); synth.resume(); }
+  }, 9000);
+}
+function stopKeepalive(){ clearInterval(player.keepalive); player.keepalive = 0; }
+
+/* =========================================================================
+   12. Progress + highlighting
+   ========================================================================= */
+function fmtTime(s){
+  if (!isFinite(s) || s < 0) s = 0;
+  return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+}
+
+function paintProgress(){
+  const a = nat.el;
+  if (!a || !isFinite(a.duration) || !a.duration){ return; }
+  const within = a.currentTime / a.duration;
+  const frac = state.mode === "sentence" ? chunkProgress(nat.chunks, nat.index, within) : within;
+  setProgress(frac);
+  $("timelabel").textContent = fmtTime(a.currentTime) + " / " + fmtTime(a.duration);
+  const words = [...document.querySelectorAll(".translated .w")];
+  if (words.length && state.mode === "sentence"){
+    clearHighlight();
+    const el = words[Math.max(0, Math.min(words.length - 1, Math.floor(frac * words.length)))];
+    if (el) el.classList.add("on");
+  }
+}
+
+function tickProgress(){
+  cancelAnimationFrame(player.raf);
+  const loop = () => {
+    if (!player.playing || player.paused) return;
+    if (usingNatural()){ player.raf = requestAnimationFrame(loop); return; }
+    const item = player.queue[player.qi];
+    if (!item){ return; }
+    const done = player.queue.slice(0, player.qi).reduce((a, x) => a + (x.speak || "").length, 0);
+    const total = player.queue.reduce((a, x) => a + (x.speak || "").length, 0) || 1;
+    const within = Math.min(1, (performance.now() - player.startedAt) / (player.estimate || 1));
+    const frac = (done + within * (item.speak || "").length) / total;
+    setProgress(Math.min(0.999, frac));
+    if (state.mode === "sentence" && !player.gotBoundary && state.tokens.length){
+      const n = state.tokens.filter(t => t.speakable).length;
+      highlightWordIndex(Math.floor(within * n));
+    }
+    player.raf = requestAnimationFrame(loop);
+  };
+  player.raf = requestAnimationFrame(loop);
+}
+
+function setProgress(f){ $("bar").style.width = (Math.max(0, Math.min(1, f)) * 100).toFixed(2) + "%"; }
+
+function clearHighlight(){
+  document.querySelectorAll(".translated .w.on, .syl.on").forEach(e => e.classList.remove("on"));
+}
+function highlightToken(i){
+  clearHighlight();
+  if (i < 0) return;
+  const el = document.querySelector('.translated .w[data-i="' + i + '"]');
+  if (el) el.classList.add("on");
+}
+function highlightWordIndex(wi){
+  const els = [...document.querySelectorAll(".translated .w")];
+  if (!els.length) return;
+  clearHighlight();
+  const el = els[Math.max(0, Math.min(els.length - 1, wi))];
+  if (el) el.classList.add("on");
+}
+function highlightSyllable(qi){
+  const chips = [...document.querySelectorAll(".syl")];
+  clearHighlight();
+  let n = -1;
+  for (let i = 0; i <= qi && i < player.queue.length; i++){
+    if (player.queue[i].speak && player.queue[i].speak.trim()) n++;
+  }
+  if (chips[n]) chips[n].classList.add("on");
+}
+
+/* =========================================================================
+   13. Voices
+   ========================================================================= */
+function loadVoices(){
+  const all = synth.getVoices();
+  if (!all.length) return false;
+  state.voices = all;
+  refreshVoiceList();
+  return true;
+}
+
+function refreshVoiceList(){
+  const ranked = pickVoices(state.voices, state.lang, state.accent);
+  const sel = $("voice");
+  sel.innerHTML = "";
+  if (!ranked.length){
+    const o = document.createElement("option");
+    o.textContent = "No matching voice installed on this device";
+    sel.appendChild(o); sel.disabled = true;
+    state.voice = null;
+  } else {
+    sel.disabled = false;
+    ranked.forEach((v, i) => {
+      const o = document.createElement("option");
+      o.value = v.name;
+      o.textContent = v.name + "  ·  " + v.lang + (i === 0 ? "  (best match)" : "");
+      sel.appendChild(o);
+    });
+    state.voice = ranked[0];
+    sel.value = ranked[0].name;
+  }
+  updateVoiceNote();
+  updateVoicePill();
+}
+
+function updateVoicePill(){
+  const pill = $("voicepill"), t = $("voicetext");
+  if (usingNatural()){
+    pill.classList.remove("off");
+    t.textContent = state.lang === "ja" ? "Native Japanese speaker" : "Native te reo speaker";
+    return;
+  }
+  const ranked = pickVoices(state.voices, state.lang, state.accent);
+  if (!ranked.length){ pill.classList.add("off"); t.textContent = "No voice on this device"; return; }
+  pill.classList.remove("off");
+  const strat = state.lang === "ja" ? "native" : voiceStrategy(state.voice);
+  t.textContent = state.lang === "ja" ? "Device Japanese voice"
+    : (strat === "native" ? "Device Māori voice" : "Device voice, phonetic");
+}
+
+function updateVoiceNote(){
+  const note = $("voicenote");
+  const showDeviceRow = state.engine === "device" || state.naturalOk[state.lang] === false;
+  const strat = voiceStrategy(state.voice);
+  $("devicevoicerow").style.display = showDeviceRow ? "flex" : "none";
+  $("accentrow").style.display = (showDeviceRow && state.lang === "mi") ? "flex" : "none";
+  $("respellwrap").style.display = (showDeviceRow && state.lang === "mi" && strat === "english") ? "flex" : "none";
+  $("respell").checked = shouldRespell();
+  $("longwrap").style.display =
+    (showDeviceRow && state.lang === "mi" && strat === "clean") ? "flex" : "none";
+
+  if (!showDeviceRow){
+    note.innerHTML = state.lang === "ja"
+      ? "<b>Native speaker audio.</b> A real Japanese voice with natural pitch accent, streamed as you press play — nothing to install, and it sounds the same on every device. Drag the bar above to jump to any point."
+      : "<b>Streamed te reo audio</b> from Google's Māori voice — a real Māori-trained voice rather than an English one approximating it, though it is not a voice built by or with iwi. Drag the bar above to jump to any point. If it doesn't load, this falls back to a device voice automatically.";
+    return;
+  }
+  if (state.lang === "ja"){
+    note.innerHTML = state.voice
+      ? "Using this device's own <b>ja-JP</b> voice. Quality depends on what's installed here — the <b>Native speaker</b> option above usually sounds better."
+      : "<b>No Japanese voice is installed on this device</b>, so anything spoken here will be an English voice reading Japanese — use <b>Native speaker</b> instead. To install one — Windows: Settings → Time &amp; Language → Speech → Add voices. macOS: System Settings → Accessibility → Spoken Content → System Voice → Manage Voices.";
+    return;
+  }
+  if (!state.voice){ note.textContent = "No voice available on this device."; return; }
+  const vlang = (state.voice.lang || "").toLowerCase().replace("_", "-");
+  if (strat === "native"){
+    note.innerHTML = "This device has a genuine te reo Māori voice — the text is read exactly as written.";
+  } else if (vlang === "en-nz"){
+    note.innerHTML = "<b>A New Zealand voice</b> (" + state.voice.name + "). It's an English voice, not a te reo one — " +
+      "but it carries an NZ accent and is trained on NZ speech, so Māori words land closer than any other English voice. " +
+      "Try it with <i>respell phonetically</i> off first; switch it on if a word comes out mangled. " +
+      "If you don't see NZ voices listed, open this page in <b>Microsoft Edge</b> — it exposes Microsoft's online NZ voices to web pages.";
+  } else if (strat === "clean"){
+    note.innerHTML = "<b>No operating system ships a te reo Māori voice</b>, so this falls back to <b>" + state.voice.lang +
+      "</b> — a language with Māori's exact five vowels, its <i>ng</i> and its rolled <i>r</i> — and respells <i>wh</i> as <i>f</i>. " +
+      "It's an approximation: <b>Native speaker</b> above is the real thing.";
+  } else {
+    note.innerHTML = "<b>No operating system ships a te reo Māori voice.</b> This device only has English voices, so words are respelled phonetically " +
+      "(<i>whakarongo</i> → <i>fah-kah-rong-oh</i>) before speaking. It's a rough guide only — <b>Native speaker</b> above is the real thing.";
+  }
+}
+
+function showSourceLabel(){
+  $("sourcelabel").textContent = usingNatural()
+    ? "native speaker recording"
+    : (state.voice ? "device voice · " + state.voice.lang : "device voice");
+}
+
+function setEngine(which, silent){
+  state.engine = which;
+  if (!silent) $("engineerr").style.display = "none";
+  document.querySelectorAll("#sourceseg button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.src === which));
+  if (which === "natural") state.naturalOk[state.lang] = null;
+  updateVoiceNote();
+  updateVoicePill();
+  showSourceLabel();
+  if (!silent && player.playing) startPlayback(0);
+}
+
+/* =========================================================================
+   14. Translation
+   ========================================================================= */
+async function fetchWithTimeout(url, ms){
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(url, { signal: c.signal }); }
+  finally { clearTimeout(t); }
+}
+
+async function translateOnline(text, target){
+  const q = encodeURIComponent(text);
+  const attempts = [
+    { url: "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=" + target + "&dt=t&dt=rm&q=" + q,
+      parse: parseGoogleResponse },
+    { url: "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=" + target + "&q=" + q,
+      parse: d => {
+        if (Array.isArray(d) && typeof d[0] === "string") return { text: d[0], translit: "" };
+        if (Array.isArray(d) && Array.isArray(d[0]) && typeof d[0][0] === "string") return { text: d[0][0], translit: "" };
+        return parseGoogleResponse(d);
+      } },
+    { url: "https://api.mymemory.translated.net/get?q=" + q + "&langpair=en|" + target,
+      parse: parseMyMemoryResponse }
+  ];
+  for (const a of attempts){
+    try {
+      const r = await fetchWithTimeout(a.url, 9000);
+      if (!r.ok) continue;
+      const parsed = a.parse(await r.json());
+      if (parsed && parsed.text) return parsed;
+    } catch(e){ /* try the next source */ }
+  }
+  return null;
+}
+
+async function doTranslate(){
+  const text = $("input").value.trim();
+  $("err").style.display = "none";
+  if (!text){ $("input").focus(); return; }
+
+  stopSpeech();
+  const btn = $("go");
+  const hit = lookupPhrase(text);
+
+  if (hit){
+    showResult({
+      display: state.lang === "mi" ? hit[1] : hit[2],
+      romaji: state.lang === "mi" ? "" : hit[3],
+      source: "phrasebook", literal: ""
+    });
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Translating…';
+  const res = await translateOnline(text, state.lang);
+  btn.disabled = false;
+  btn.textContent = "Translate & speak";
+
+  if (!res){
+    $("err").style.display = "block";
+    $("err").innerHTML = IS_FILE
+      ? "<b>Translation is blocked because this page is open as a file on your computer.</b> Browsers refuse to let a local file talk to an outside service — nothing is wrong with the page. Put it online (drag it onto <b>netlify.com/drop</b>) and every sentence will translate. The built-in phrasebook works either way."
+      : (navigator.onLine
+        ? "Couldn't reach a translation service just now — it may be rate-limiting. Try again in a moment, or use a phrase from the built-in phrasebook."
+        : "You're offline, and that phrase isn't in the built-in phrasebook. Reconnect, or try one of the example phrases.");
+    return;
+  }
+
+  let romaji = "";
+  if (state.lang === "ja"){
+    romaji = res.translit || (isMostlyKana(res.text) ? tidyRomaji(kanaToRomaji(res.text)) : "");
+  }
+  showResult({
+    display: res.text, romaji, source: "machine",
+    literal: state.lang === "ja" && !romaji && hasKanji(res.text)
+      ? "(Reading unavailable for this sentence — tap a word to hear it on its own.)" : ""
+  });
+}
+
+/* =========================================================================
+   15. Rendering
+   ========================================================================= */
+function showResult({ display, romaji, source, literal }){
+  state.display = display;
+  state.romaji = romaji || "";
+  state.source = source;
+  state.tokens = tokenize(display, state.lang);
+  nat.chunks = ttsChunks(display);
+  nat.index = 0;
+
+  const badge = $("srcbadge");
+  badge.textContent = source === "phrasebook" ? "Verified phrase" : "Machine translation";
+  badge.className = "srcbadge" + (source === "phrasebook" ? "" : " machine");
+
+  const box = $("translated");
+  box.innerHTML = "";
+  state.tokens.forEach((tk, i) => {
+    if (!tk.speakable){ box.appendChild(document.createTextNode(tk.text)); return; }
+    const sp = document.createElement("span");
+    sp.className = "w"; sp.dataset.i = i; sp.textContent = tk.text;
+    sp.title = "Click to hear just this";
+    sp.onclick = () => speakOne(tk.text, i);
+    box.appendChild(sp);
+  });
+
+  $("romaji").textContent = state.romaji;
+  $("romaji").style.display = state.romaji ? "block" : "none";
+  $("literal").textContent = literal || "";
+  $("literal").style.display = literal ? "block" : "none";
+  $("engineerr").style.display = "none";
+
+  renderBreakdown();
+  renderGuide();
+  $("result").classList.add("show");
+  updateModeUI();
+  showSourceLabel();
+  setProgress(0);
+  $("timelabel").textContent = "0:00";
+  $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderBreakdown(){
+  const box = $("breakdown");
+  box.innerHTML = "";
+  if (state.lang === "mi"){
+    syllabifyMaori(state.display).forEach(w => {
+      w.syllables.forEach(syl => {
+        const clean = syl.replace(/[^a-zA-ZāēīōūĀĒĪŌŪ]/g, "");
+        if (!clean) return;
+        const b = document.createElement("button");
+        b.className = "syl";
+        b.innerHTML = "<span>" + syl + "</span><small>" + maoriToEnglishRespell(clean) + "</small>";
+        b.onclick = () => speakOne(clean, -1);
+        box.appendChild(b);
+      });
+      const gap = document.createElement("span");
+      gap.style.width = "10px";
+      box.appendChild(gap);
+    });
+  } else {
+    state.tokens.filter(t => t.speakable).forEach(tk => {
+      const b = document.createElement("button");
+      b.className = "syl";
+      const r = romajiForToken(tk.text);
+      b.innerHTML = "<span>" + tk.text + "</span>" + (r ? "<small>" + r + "</small>" : "");
+      b.onclick = () => speakOne(tk.text, -1);
+      box.appendChild(b);
+    });
+  }
+}
+
+const GUIDE_MI = `
+<p><b>Five vowels, always the same sound.</b> This is the whole trick — Māori vowels never change, unlike English.</p>
+<table>
+<tr><td>a</td><td>as in <i>c<b>a</b>r</i> (short)</td></tr>
+<tr><td>e</td><td>as in <i>p<b>e</b>g</i></td></tr>
+<tr><td>i</td><td>as in <i>b<b>ee</b></i> — never "eye"</td></tr>
+<tr><td>o</td><td>as in <i>f<b>o</b>rt</i></td></tr>
+<tr><td>u</td><td>as in <i>t<b>oo</b></i></td></tr>
+<tr><td>ā ē ī ō ū</td><td>the same sound, held about twice as long. The macron changes the meaning of the word, so it matters.</td></tr>
+</table>
+<p><b>Consonants to watch:</b></p>
+<table>
+<tr><td>wh</td><td>usually an <i>f</i> sound — <i>whānau</i> = "fah-noh"</td></tr>
+<tr><td>ng</td><td>one sound, as in si<b>ng</b>er — and it can start a word: <i>ngā</i></td></tr>
+<tr><td>r</td><td>a light flap, close to the <i>d</i> in American "ladder" — never an English <i>r</i></td></tr>
+<tr><td>t</td><td>unaspirated — no puff of air, closer to a soft <i>d</i></td></tr>
+</table>
+<p><b>Rhythm:</b> every syllable ends in a vowel, and syllables get roughly equal weight. Stress usually falls on the first long vowel, or else near the start of the word. Use <b>Syllable</b> above to hear it broken apart, then <b>Sentence</b> to hear it joined up.</p>`;
+
+const GUIDE_JA = `
+<p><b>Even beats.</b> Japanese gives every mora (beat) equal length — <i>ko-n-ni-chi-wa</i> is five beats, not three syllables. Don't stress any one of them the way English would.</p>
+<table>
+<tr><td>a i u e o</td><td>ah, ee, oo, eh, oh — pure and short, like Māori or Italian</td></tr>
+<tr><td>ō ū</td><td>held for two beats: <i>arigatō</i> = a-ri-ga-to-o</td></tr>
+<tr><td>r</td><td>a single flap between English <i>r</i>, <i>l</i> and <i>d</i></td></tr>
+<tr><td>tsu</td><td>one sound — the <i>ts</i> in "ca<b>ts</b>"</td></tr>
+<tr><td>fu</td><td>soft, made with both lips, not the teeth</td></tr>
+<tr><td>ん / n</td><td>its own full beat</td></tr>
+<tr><td>っ</td><td>a small pause, doubling the next consonant: <i>kotchi</i></td></tr>
+</table>
+<p><b>Politeness:</b> the <i>-masu</i> and <i>desu</i> endings you'll see are the polite everyday register — safe with anyone you've just met.</p>
+<p><b>Quiet vowels:</b> <i>i</i> and <i>u</i> often go almost silent between soft consonants — <i>desu</i> lands closer to "dess", <i>shita</i> closer to "shta".</p>`;
+
+function renderGuide(){ $("guide").innerHTML = state.lang === "mi" ? GUIDE_MI : GUIDE_JA; }
+
+/* =========================================================================
+   16. Wiring
+   ========================================================================= */
+function setLang(lang){
+  if (state.lang === lang) return;
+  stopSpeech();
+  state.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  $("btn-mi").setAttribute("aria-pressed", lang === "mi");
+  $("btn-ja").setAttribute("aria-pressed", lang === "ja");
+  $("result").classList.remove("show");
+  state.display = "";
+  if (state.mode === "syllable" && lang === "ja") state.mode = "word";
+  refreshVoiceList();
+  renderExamples();
+  updateModeUI();
+  showSourceLabel();
+}
+
+function setMode(m){
+  state.mode = m;
+  updateModeUI();
+  if (player.playing) startPlayback(0);
+}
+
+function updateModeUI(){
+  document.querySelectorAll("#modeseg button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
+  const sylBtn = document.querySelector('#modeseg button[data-mode="syllable"]');
+  if (sylBtn) sylBtn.textContent = state.lang === "mi" ? "Syllable" : "Slow";
+}
+
+function renderExamples(){
+  const box = $("examples");
+  box.innerHTML = "";
+  EXAMPLES[state.lang].forEach(ex => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = ex;
+    b.onclick = () => { $("input").value = ex; doTranslate(); };
+    box.appendChild(b);
+  });
+}
+
+function updateNetPill(){
+  const pill = $("netpill"), t = $("nettext");
+  if (navigator.onLine){ pill.classList.remove("off"); t.textContent = "Online — any sentence"; }
+  else { pill.classList.add("off"); t.textContent = "Offline — phrasebook only"; }
+}
+
+$("btn-mi").onclick = () => setLang("mi");
+$("btn-ja").onclick = () => setLang("ja");
+$("go").onclick = doTranslate;
+$("play").onclick = togglePlay;
+$("stop").onclick = stopSpeech;
+$("replay").onclick = () => { stopSpeech(); setTimeout(() => startPlayback(0), 80); };
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(state.display + (state.romaji ? "  (" + state.romaji + ")" : ""));
+    $("copy").textContent = "Copied ✓";
+    setTimeout(() => { $("copy").textContent = "Copy"; }, 1400);
+  } catch(e){ $("copy").textContent = "Select & copy"; }
+};
+
+$("progress").onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  seekTo((e.clientX - r.left) / r.width);
+};
+
+$("rate").oninput = e => {
+  state.rate = parseFloat(e.target.value);
+  $("ratelabel").textContent = state.rate.toFixed(2).replace(/0$/, "") + "×";
+  document.querySelectorAll("#presetseg button").forEach(b =>
+    b.setAttribute("aria-pressed", Math.abs(parseFloat(b.dataset.rate) - state.rate) < 0.001));
+  if (usingNatural()) applyRateToAudio();     // real audio changes speed instantly
+};
+$("rate").onchange = () => applyRateChange();
+
+document.querySelectorAll("#presetseg button").forEach(b => {
+  b.onclick = () => {
+    $("rate").value = b.dataset.rate;
+    $("rate").dispatchEvent(new Event("input"));
+    applyRateChange();
+  };
+});
+document.querySelectorAll("#modeseg button").forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
+document.querySelectorAll("#sourceseg button").forEach(b => { b.onclick = () => setEngine(b.dataset.src); });
+document.querySelectorAll("#accentseg button").forEach(b => {
+  b.onclick = () => {
+    state.accent = b.dataset.acc;
+    state.respell = null;
+    document.querySelectorAll("#accentseg button").forEach(x =>
+      x.setAttribute("aria-pressed", x.dataset.acc === state.accent));
+    refreshVoiceList();
+    if (player.playing) startPlayback(0);
+  };
+});
+$("respell").onchange = e => {
+  state.respell = e.target.checked;
+  if (player.playing) startPlayback(0);
+};
+
+$("voice").onchange = e => {
+  state.voice = state.voices.find(v => v.name === e.target.value) || null;
+  updateVoiceNote(); updateVoicePill(); showSourceLabel();
+  if (player.playing) startPlayback(0);
+};
+$("stretch").onchange = e => {
+  state.stretch = e.target.checked;
+  if (player.playing) startPlayback(0);
+};
+
+$("input").addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter"){ e.preventDefault(); doTranslate(); }
+});
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if (["TEXTAREA","INPUT","SELECT","BUTTON","SUMMARY"].includes(t.tagName)) return;
+  if (e.code === "Space"){ e.preventDefault(); togglePlay(); }
+  if (e.key === "Escape") stopSpeech();
+  if (e.key === "ArrowRight" && state.display){ e.preventDefault(); nudge(0.06); }
+  if (e.key === "ArrowLeft" && state.display){ e.preventDefault(); nudge(-0.06); }
+});
+function nudge(d){
+  const a = nat.el;
+  if (usingNatural() && a && isFinite(a.duration)) a.currentTime = Math.max(0, Math.min(a.duration - 0.05, a.currentTime + d * a.duration));
+}
+window.addEventListener("online", updateNetPill);
+window.addEventListener("offline", updateNetPill);
+window.addEventListener("beforeunload", () => { try { synth.cancel(); } catch(e){} });
+
+/* boot */
+document.documentElement.dataset.lang = "mi";
+renderExamples();
+updateNetPill();
+updateModeUI();
+setEngine("natural", true);
+$("ratelabel").textContent = "0.85×";
+document.querySelectorAll("#presetseg button").forEach(b =>
+  b.setAttribute("aria-pressed", b.dataset.rate === "0.85"));
+if (!loadVoices()){
+  if (synth.addEventListener) synth.addEventListener("voiceschanged", () => loadVoices());
+  synth.onvoiceschanged = () => loadVoices();
+  let tries = 0;
+  const iv = setInterval(() => { if (loadVoices() || ++tries > 20) clearInterval(iv); }, 250);
+}
+if (IS_FILE) $("filenote").style.display = "block";
+</script>
+</body>
+</html>
